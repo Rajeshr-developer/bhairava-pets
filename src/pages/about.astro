@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroDog from '../components/HeroDog.astro';
+import { site } from '../data/site';
+---
+<Base title="About Bhairava Pets, Vellore" description="Who we are and why we are named after Bhairava.">
+  <div class="wrap page-head"><h1>About us</h1></div>
+  <section class="wrap split" style="padding-top:2.5rem;padding-bottom:5rem">
+    <div><h2>Why Bhairava?</h2><div style="background:var(--gold);border-radius:1.1rem;margin-top:1.5rem;padding:1.5rem 1.5rem 0;max-width:340px"><HeroDog /></div></div>
+    <div style="display:grid;gap:1.2rem;font-size:1.15rem">
+      <img src="/photos/about-labrador.jpg" alt="The man behind Bhairava Pets with a happy Labrador" width="1269" height="713" style="border-radius:1.1rem;height:auto" />
+      <p>In temples across Tamil Nadu, Bhairava stands with a dog beside him. The dog is his companion and his vahana, and many people feed dogs in his honour.</p>
+      <p>We took the name as a reminder. A dog is not a thing you buy. It is a companion you look after.</p>
+      {site.about.length ? site.about.map((p) => <p>{p}</p>) : !site.live && <p style="border:2px dashed var(--ink);padding:1rem;border-radius:.7rem">To add: the owner's name, and the trainer's name and experience. Edit "about" in src/data/site.ts.</p>}
+    </div>
+  </section>
+</Base>

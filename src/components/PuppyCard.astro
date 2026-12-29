@@ -1,0 +1,46 @@
+---
+import { whatsapp } from '../data/site';
+import type { Puppy } from '../data/puppies';
+interface Props { puppy: Puppy }
+const { puppy: p } = Astro.props;
+const facts = [p.sex, p.age].filter(Boolean).join(', ');
+const ask = `Hello Bhairava Pets, I would like to know about the ${p.breed} puppies.`;
+const videos = p.videos ?? [];
+---
+<article class="puppy">
+  <div class="media">
+    <img src={p.photo} alt={p.photoAlt} loading="lazy" width="478" height="597" />
+    {p.confirm && <span class="tag">Breed to confirm</span>}
+    {videos.length > 0 && <div class="clips">{videos.map((v, i) =>
+      <a href={v} data-clip aria-label={`Play ${p.breed} video${videos.length > 1 ? ` ${i + 1}` : ''}`}>
+        <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>{videos.length > 1 ? `Video ${i + 1}` : 'Play video'}</a>)}</div>}
+  </div>
+  <div class="puppy-body">
+    <h3>{p.breed}</h3>
+    <p class="facts">{facts && `${facts}. `}<strong class:list={{ open: p.status === 'Available' }}>{p.status}</strong></p>
+    <p>{p.note}</p>
+    <div class="puppy-foot"><span>{p.price ?? 'Ask for price'}</span>
+      <a href={whatsapp(ask)} aria-label={`Ask about ${p.breed} puppies on WhatsApp`}>Ask on WhatsApp</a></div>
+  </div>
+</article>
+<script>
+  // Plays a clip inside its card. Without JavaScript the link opens the video file.
+  document.querySelectorAll<HTMLAnchorElement>('[data-clip]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      const media = link.closest<HTMLElement>('.media')!;
+      document.querySelectorAll('video').forEach((v) => v.pause());
+      let video = media.querySelector('video');
+      if (!video) {
+        video = document.createElement('video');
+        video.controls = video.muted = video.playsInline = true;
+        media.append(video);
+      }
+      media.querySelectorAll('[data-clip]').forEach((a) => a.toggleAttribute('data-on', a === link));
+      media.classList.add('playing');
+      video.src = link.href;
+      video.setAttribute('aria-label', link.getAttribute('aria-label') ?? '');
+      video.play().catch(() => {});
+    });
+  });
+</script>

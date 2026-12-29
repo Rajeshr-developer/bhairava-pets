@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { programmes } from '../data/training';
+import { whatsapp } from '../data/site';
+---
+<Base title="Dog training in Vellore | Bhairava Pets" description="Puppy basics, everyday obedience and behaviour help for dogs in Vellore.">
+  <div class="wrap page-head"><h1>Dog training</h1><p class="lead">We train the dog, and we train you. That is how it lasts after the class ends.</p></div>
+  <section class="wrap" style="padding-bottom:5rem"><div class="progs light">
+    {programmes.map((g) => <div class="prog light"><div><h2 style="font-size:1.9rem;color:var(--red)">{g.name}</h2><p>{g.forWhom}</p><p style="margin-top:.8rem;font-weight:600"><a href={whatsapp(`Hello Bhairava Pets, I would like to know about ${g.name} training.`)}>Ask about {g.name.toLowerCase()}</a></p></div><ul>{g.learns.map((l) => <li>{l}</li>)}</ul></div>)}
+  </div></section>
+  <section class="cta"><div class="wrap split">
+    <h2>How it works</h2>
+    <ol class="steps"><li>Message us with your dog's age, breed and the problem.</li><li>We meet you and your dog to see what is going on.</li><li>We agree on a plan, and you practise a little every day.</li></ol>
+  </div></section>
+</Base>

@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { whatsapp } from '../data/site';
+---
+<Base title="Dog grooming and boarding in Vellore | Bhairava Pets" description="Dog grooming and boarding for all breeds in Vellore. Message Bhairava Pets for prices and dates.">
+  <div class="wrap page-head"><h1>Grooming and boarding</h1><p class="lead">For all breeds. Message us for prices and free dates.</p></div>
+  <section class="wrap" style="padding-bottom:5rem"><div class="progs light">
+    <div class="prog light"><div><h2 style="font-size:1.9rem;color:var(--red)">Grooming</h2></div><div><p>Tell us your dog's breed and coat, and whether it has been groomed before. Mention any skin trouble or fear of water or dryers.</p><p class="more" style="margin-top:.8rem"><a href={whatsapp('Hello Bhairava Pets, I would like to book grooming for my dog.')}>Ask about grooming</a></p></div></div>
+    <div class="prog light"><div><h2 style="font-size:1.9rem;color:var(--red)">Boarding</h2></div><div><p>Tell us your dates and how your dog gets on with other dogs. Bring its vaccination card, its usual food, any medicine and your vet's number.</p><p class="more" style="margin-top:.8rem"><a href={whatsapp('Hello Bhairava Pets, I would like to ask about boarding for my dog.')}>Ask about boarding</a></p></div></div>
+  </div></section>
+</Base>

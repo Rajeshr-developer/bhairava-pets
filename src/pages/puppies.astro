@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PuppyCard from '../components/PuppyCard.astro';
+import { puppies as all } from '../data/puppies';
+import { site } from '../data/site';
+const puppies = all.filter((p) => !(site.live && p.confirm));
+---
+<Base title="Puppies for sale in Vellore | Bhairava Pets" description="See the puppies available now at Bhairava Pets in Vellore and ask about any of them.">
+  <div class="wrap page-head"><h1>Puppies</h1><p class="lead">See a puppy you like? Send us a message to arrange a visit. If you want another breed, ask us.</p></div>
+  <section class="wrap" style="padding-bottom:5rem"><h2 class="skip">Available puppies</h2>
+    {puppies.length ? <div class="cards">{puppies.map((p) => <PuppyCard puppy={p} />)}</div> : <p class="lead">No puppies right now. Message us and we will tell you when there are.</p>}
+  </section>
+  <section class="pad" style="background:#fff"><div class="wrap split">
+    <div><h2>Before you take a puppy home</h2><p class="lead">Check these with any seller, including us.</p></div>
+    <ul class="checks">
+      <li><strong>Age</strong>A puppy should be at least 8 weeks old before it leaves its mother.</li>
+      <li><strong>Vaccination card</strong>Our puppies are vaccinated. Ask to see the card, and ask your own vet when the next dose is due.</li>
+      <li><strong>The mother</strong>Meet her if you can. Her health and temper tell you a lot.</li>
+      <li><strong>Paperwork</strong>Get a written receipt with the seller's details and registration number.</li>
+      <li><strong>Your next 10 years</strong>Plan who will walk, feed and care for the dog when life gets busy.</li>
+    </ul>
+  </div></section>
+</Base>

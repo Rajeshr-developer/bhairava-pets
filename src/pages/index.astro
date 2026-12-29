@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PuppyCard from '../components/PuppyCard.astro';
+import { puppies } from '../data/puppies';
+import { programmes } from '../data/training';
+import { whatsapp } from '../data/site';
+---
+<Base title="Bhairava Pets | Puppies, dog training, grooming and boarding in Vellore" description="Puppies, dog training, grooming and boarding in Vellore, Tamil Nadu. Call or WhatsApp +91 86677 59624.">
+  <section class="hero"><div class="wrap">
+    <div class="hero-copy">
+      <h1>A good dog starts at home in Vellore</h1>
+      <p>Find a puppy that suits your family, then learn how to raise it well. We also groom and board dogs.</p>
+      <div class="btns"><a class="btn" href="/puppies/">See puppies</a><a class="btn line" href="/training/">Train my dog</a></div>
+    </div>
+    <img class="hero-photo" src="/photos/hero-labrador.jpg" alt="The man behind Bhairava Pets with a smiling yellow Labrador" width="1000" height="713" fetchpriority="high" />
+  </div></section>
+  <section class="pad"><div class="wrap">
+    <h2>Some of our puppies</h2>
+    <p class="lead">Ask us about temperament, food and space before you choose. The right match matters more than the breed.</p>
+    <div class="cards">{puppies.slice(0, 4).map((p) => <PuppyCard puppy={p} />)}</div>
+    <p class="more"><a href="/puppies/">See all puppies</a></p>
+  </div></section>
+  <section class="pad dark"><div class="wrap">
+    <h2>Training for real life</h2>
+    <p class="lead">Lifts, gates, traffic, visitors and street dogs. Your dog should cope with all of them.</p>
+    <div class="with-photo"><img src="/photos/doberman.jpg" alt="A black and tan Doberman sitting calmly beside its handler" loading="lazy" width="688" height="1040" />
+    <div class="progs">{programmes.map((g) => <div class="prog"><div><h3>{g.name}</h3><p>{g.forWhom}</p></div><ul>{g.learns.map((l) => <li>{l}</li>)}</ul></div>)}</div></div>
+  </div></section>
+  <section class="pad"><div class="wrap split">
+    <h2>Grooming and boarding</h2>
+    <div><p style="font-size:1.2rem">Need a wash and tidy, or a place for your dog while you travel? We look after dogs of all breeds.</p><p class="more" style="margin-top:1rem"><a href="/care/">About grooming and boarding</a></p></div>
+  </div></section>
+  <section class="cta"><div class="wrap">
+    <h2>Not sure where to begin?</h2><p class="lead" style="color:inherit">Tell us about your home, your family and your day. We will talk it through with you.</p>
+    <div class="btns"><a class="btn" href={whatsapp('Hello Bhairava Pets, I need some advice.')}>Talk to us</a></div>
+  </div></section>
+</Base>
