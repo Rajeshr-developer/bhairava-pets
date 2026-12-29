@@ -1,9 +1,10 @@
 ---
-import '@fontsource/barlow-condensed/600-italic.css';
-import '@fontsource/barlow-condensed/800-italic.css';
+import '@fontsource/source-serif-4/600.css';
+import '@fontsource/source-serif-4/700.css';
 import '@fontsource/hind-madurai/400.css';
 import '@fontsource/hind-madurai/600.css';
 import '../styles/global.css';
+import Insta from '../components/Insta.astro';
 import { site, tel, whatsapp } from '../data/site';
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
@@ -12,10 +13,10 @@ const nav = [['/puppies/', 'Puppies'], ['/training/', 'Training'], ['/care/', 'C
 const home = path === '/';
 const url = new URL(path, Astro.site).href;
 const schema = {
-  '@context': 'https://schema.org', '@type': 'PetStore', name: site.name, url: Astro.site?.href,
+  '@context': 'https://schema.org', '@type': 'PetStore', name: site.name, url: Astro.site?.href, logo: new URL('/logo-large.webp', Astro.site).href,
   areaServed: site.city, ...(site.phones.length && { telephone: site.phones }),
   address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: site.state, addressCountry: 'IN', ...(site.address && { streetAddress: 'Sankaranpalayam', postalCode: '632001' }) },
-  ...(site.mapUrl && { hasMap: site.mapUrl }), ...(site.hours && { openingHours: 'Mo-Su 08:00-21:00' }),
+  ...(site.mapUrl && { hasMap: site.mapUrl }), ...(site.instagram && { sameAs: [site.instagram] }), ...(site.hours && { openingHours: 'Mo-Su 08:00-21:00' }),
 };
 ---
 <!doctype html>
@@ -28,8 +29,8 @@ const schema = {
   <link rel="canonical" href={url} />
   <link rel="icon" href="/favicon.png" type="image/png" />
   <meta property="og:title" content={title} /><meta property="og:description" content={description} />
-  <meta property="og:url" content={url} /><meta property="og:image" content={new URL('/photos/hero-shepherd.jpg', Astro.site).href} /><meta property="og:type" content="website" />
-  <meta name="theme-color" content="#0C0F0B" />
+  <meta property="og:url" content={url} /><meta property="og:image" content={new URL('/photos/hero.jpg', Astro.site).href} /><meta property="og:type" content="website" />
+  <meta name="theme-color" content="#FDF5E8" />
   {!site.live && <meta name="robots" content="noindex" />}
   <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
 </head>
@@ -37,16 +38,17 @@ const schema = {
   <a class="skip" href="#main">Skip to content</a>
   {!site.live && <p class="draft">Draft site. Details still being confirmed.</p>}
   <header class:list={['top wrap', { over: home }]}>
-    <a class="brand" href="/"><img src="/mark.png" alt="" width="58" height="64" /><span>Bhairava Pets<small lang="ta">வேலூர்</small></span></a>
+    <a class="brand" href="/"><img src="/logo.webp" alt="" width="197" height="224" /><span>Bhairava Pets<small lang="ta">வேலூர்</small></span></a>
     <nav aria-label="Main">{nav.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}</nav>
+    <div class="acts"><Insta text="Instagram" /><a class="btn book" href={whatsapp('Hello Bhairava Pets, I would like to book a visit.')}>Book a visit</a></div>
   </header>
   <main id="main"><slot /></main>
   <footer>
     <div class="wrap foot">
-      <img class="foot-logo" src="/logo.png" alt="Bhairava Pets logo: a trainer working with a dog" width="490" height="540" loading="lazy" />
-      <div><p class="foot-name">Bhairava Pets</p><p>Puppies, training, grooming and boarding in {site.city}, {site.state}.</p>{site.address && <p>{site.mapUrl ? <a href={site.mapUrl}>{site.address}</a> : site.address}</p>}{site.phones.map((p) => <p><a href={tel(p)}>{p}</a></p>)}
+      <img class="foot-logo" src="/logo-large.webp" alt="Bhairava Pets logo: a Doberman and a German Shepherd above the name in Tamil" width="496" height="560" loading="lazy" />
+      <div><p class="foot-name">Bhairava Pets</p><p>Puppies, training, grooming, breeding and boarding in {site.city}, {site.state}.</p>{site.address && <p>{site.mapUrl ? <a href={site.mapUrl}>{site.address}</a> : site.address}</p>}{site.phones.map((p) => <p><a href={tel(p)}>{p}</a> · <a href={whatsapp('Hello Bhairava Pets, I have a question.', p)} aria-label={`WhatsApp ${p}`}>WhatsApp</a></p>)}
         {site.registration && <p>Animal Welfare Board registration: {site.registration}</p>}</div>
-      <nav aria-label="Footer">{nav.map(([href, label]) => <a href={href}>{label}</a>)}{site.instagram && <a href={site.instagram}>Instagram</a>}</nav>
+      <nav aria-label="Footer">{nav.map(([href, label]) => <a href={href}>{label}</a>)}</nav>
     </div>
   </footer>
   <div class="bar">

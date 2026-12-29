@@ -1,15 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, tel, whatsapp } from '../data/site';
+import Insta from '../components/Insta.astro';
+import Phones from '../components/Phones.astro';
+import { site, whatsapp } from '../data/site';
 const soon = 'Coming soon';
 ---
 <Base title="Contact Bhairava Pets, Vellore" description="Call, message or visit Bhairava Pets in Vellore, Tamil Nadu.">
   <div class="wrap page-head"><h1>Contact</h1><p class="lead">Please message before you visit, so someone is free to meet you.</p></div>
   <section class="wrap split" style="padding-top:2.5rem;padding-bottom:5rem">
     <dl class="info">
-      <div><dt>Call Balaji</dt><dd>{site.phones.length ? site.phones.map((p) => <><a href={tel(p)}>{p}</a><br /></>) : soon}</dd></div>
+      <div><dt>Call or WhatsApp Balaji</dt><dd>{site.phones.length ? <Phones /> : soon}</dd></div>
       <div><dt>Address</dt><dd>{site.address || `${site.city}, ${site.state}`}{site.mapUrl && <><br /><a href={site.mapUrl}>Open in Google Maps</a></>}</dd></div>
       <div><dt>Hours</dt><dd>{site.hours || soon}</dd></div>
+      {site.instagram && <div><dt>Instagram</dt><dd><Insta text="vellore.bhairavapets.k9trainer" /></dd></div>}
     </dl>
     <div><h2>What to tell us</h2>
       <ul class="checks" style="margin-top:1.5rem"><li><strong>For a puppy</strong>Your home, who lives there, and any dogs you have had.</li><li><strong>For training</strong>Your dog's age, breed and what you want to change.</li></ul>
