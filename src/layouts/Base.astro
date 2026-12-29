@@ -1,6 +1,6 @@
 ---
-import '@fontsource/baloo-thambi-2/600.css';
-import '@fontsource/baloo-thambi-2/800.css';
+import '@fontsource/barlow-condensed/600-italic.css';
+import '@fontsource/barlow-condensed/800-italic.css';
 import '@fontsource/hind-madurai/400.css';
 import '@fontsource/hind-madurai/600.css';
 import '../styles/global.css';
@@ -9,6 +9,7 @@ interface Props { title: string; description: string }
 const { title, description } = Astro.props;
 const path = Astro.url.pathname;
 const nav = [['/puppies/', 'Puppies'], ['/training/', 'Training'], ['/care/', 'Care'], ['/about/', 'About'], ['/contact/', 'Contact']];
+const home = path === '/';
 const url = new URL(path, Astro.site).href;
 const schema = {
   '@context': 'https://schema.org', '@type': 'PetStore', name: site.name, url: Astro.site?.href,
@@ -25,23 +26,24 @@ const schema = {
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={url} />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
   <meta property="og:title" content={title} /><meta property="og:description" content={description} />
-  <meta property="og:url" content={url} /><meta property="og:image" content={new URL('/photos/hero-labrador.jpg', Astro.site).href} /><meta property="og:type" content="website" />
-  <meta name="theme-color" content="#F5B21A" />
+  <meta property="og:url" content={url} /><meta property="og:image" content={new URL('/photos/hero-shepherd.jpg', Astro.site).href} /><meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0C0F0B" />
   {!site.live && <meta name="robots" content="noindex" />}
   <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   {!site.live && <p class="draft">Draft site. Details still being confirmed.</p>}
-  <header class="top wrap">
-    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="44" height="44" /><span>Bhairava Pets<small lang="ta">வேலூர்</small></span></a>
+  <header class:list={['top wrap', { over: home }]}>
+    <a class="brand" href="/"><img src="/mark.png" alt="" width="58" height="64" /><span>Bhairava Pets<small lang="ta">வேலூர்</small></span></a>
     <nav aria-label="Main">{nav.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}</nav>
   </header>
   <main id="main"><slot /></main>
   <footer>
     <div class="wrap foot">
+      <img class="foot-logo" src="/logo.png" alt="Bhairava Pets logo: a trainer working with a dog" width="490" height="540" loading="lazy" />
       <div><p class="foot-name">Bhairava Pets</p><p>Puppies, training, grooming and boarding in {site.city}, {site.state}.</p>{site.address && <p>{site.mapUrl ? <a href={site.mapUrl}>{site.address}</a> : site.address}</p>}{site.phones.map((p) => <p><a href={tel(p)}>{p}</a></p>)}
         {site.registration && <p>Animal Welfare Board registration: {site.registration}</p>}</div>
       <nav aria-label="Footer">{nav.map(([href, label]) => <a href={href}>{label}</a>)}{site.instagram && <a href={site.instagram}>Instagram</a>}</nav>

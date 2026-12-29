@@ -10,13 +10,13 @@ const puppies = all.filter((p) => !(site.live && p.confirm));
   <section class="wrap" style="padding-bottom:5rem"><h2 class="skip">Available puppies</h2>
     {puppies.length ? <div class="cards">{puppies.map((p) => <PuppyCard puppy={p} />)}</div> : <p class="lead">No puppies right now. Message us and we will tell you when there are.</p>}
   </section>
-  <section class="pad" style="background:#fff"><div class="wrap split">
+  <section class="pad" data-band><div class="wrap split">
     <div><h2>Before you take a puppy home</h2><p class="lead">Check these with any seller, including us.</p></div>
     <ul class="checks">
       <li><strong>Age</strong>A puppy should be at least 8 weeks old before it leaves its mother.</li>
       <li><strong>Vaccination card</strong>Our puppies are vaccinated. Ask to see the card, and ask your own vet when the next dose is due.</li>
       <li><strong>The mother</strong>Meet her if you can. Her health and temper tell you a lot.</li>
-      <li><strong>Paperwork</strong>Get a written receipt with the seller's details and registration number.</li>
+      <li><strong>Paperwork</strong>We have puppies with and without KCI papers, so ask which yours has. Get a written receipt with the seller's details.</li>
       <li><strong>Your next 10 years</strong>Plan who will walk, feed and care for the dog when life gets busy.</li>
     </ul>
   </div></section>

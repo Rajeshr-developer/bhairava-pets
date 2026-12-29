@@ -40,4 +40,8 @@ export const puppies: Puppy[] = [
     note: 'Grows into a large, powerful guard dog. Best for experienced owners.',
     photo: '/photos/cane-corso.jpg', photoAlt: 'A dark grey puppy with a white chin',
     videos: ['/videos/cane-corso.mp4'] },
+  { breed: 'Jack Russell Terrier', status: 'Ask if available', confirm: true,
+    note: 'Small, clever and very energetic. Needs games and long walks.',
+    photo: '/photos/jack-russell.jpg', photoAlt: 'A white and tan terrier being held',
+    videos: ['/videos/jack-russell.mp4'] },
 ];

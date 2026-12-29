@@ -6,14 +6,19 @@ import { programmes } from '../data/training';
 import { whatsapp } from '../data/site';
 ---
 <Base title="Bhairava Pets | Puppies, dog training, grooming and boarding in Vellore" description="Puppies, dog training, grooming and boarding in Vellore, Tamil Nadu. Call or WhatsApp +91 86677 59624.">
-  <section class="hero"><div class="wrap">
-    <div class="hero-copy">
-      <h1>A good dog starts at home in Vellore</h1>
-      <p>Find a puppy that suits your family, then learn how to raise it well. We also groom and board dogs.</p>
+  <section class="hero">
+    <img class="hero-photo" src="/photos/hero-shepherd.jpg" alt="The man behind Bhairava Pets on stage at a dog show with a large long-haired German Shepherd" width="662" height="1000" fetchpriority="high" />
+    <div class="wrap hero-copy">
+      <h1>Unleash<br />their best</h1>
+      <p>Puppies, dog training, grooming and boarding in Vellore.</p>
       <div class="btns"><a class="btn" href="/puppies/">See puppies</a><a class="btn line" href="/training/">Train my dog</a></div>
     </div>
-    <img class="hero-photo" src="/photos/hero-labrador.jpg" alt="The man behind Bhairava Pets with a smiling yellow Labrador" width="1000" height="713" fetchpriority="high" />
-  </div></section>
+    <div class="wrap tiles">
+      <a href="/puppies/"><img src="/photos/golden-retriever.jpg" alt="" width="478" height="597" /><span>Puppies for sale</span></a>
+      <a href="/training/"><img src="/photos/card-training.jpg" alt="" width="600" height="400" /><span>Dog training</span></a>
+      <a href="/care/"><img src="/photos/card-care.jpg" alt="" width="839" height="560" /><span>Grooming and boarding</span></a>
+    </div>
+  </section>
   <section class="pad"><div class="wrap">
     <h2>Some of our puppies</h2>
     <p class="lead">Ask us about temperament, food and space before you choose. The right match matters more than the breed.</p>
@@ -27,8 +32,8 @@ import { whatsapp } from '../data/site';
     <div class="progs">{programmes.map((g) => <div class="prog"><div><h3>{g.name}</h3><p>{g.forWhom}</p></div><ul>{g.learns.map((l) => <li>{l}</li>)}</ul></div>)}</div></div>
   </div></section>
   <section class="pad"><div class="wrap split">
-    <h2>Grooming and boarding</h2>
-    <div><p style="font-size:1.2rem">Need a wash and tidy, or a place for your dog while you travel? We look after dogs of all breeds.</p><p class="more" style="margin-top:1rem"><a href="/care/">About grooming and boarding</a></p></div>
+    <h2>Dog care and supplies</h2>
+    <div><p style="font-size:1.2rem">Need a bath and trim, a daily walk, or a place for your dog while you travel? We look after dogs of all breeds, and we stock food and accessories.</p><p class="more" style="margin-top:1rem"><a href="/care/">See all our dog care</a></p></div>
   </div></section>
   <section class="cta"><div class="wrap">
     <h2>Not sure where to begin?</h2><p class="lead" style="color:inherit">Tell us about your home, your family and your day. We will talk it through with you.</p>
