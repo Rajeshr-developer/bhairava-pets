@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, whatsapp } from '../data/site';
+import { site, tel, whatsapp } from '../data/site';
 const soon = 'Coming soon';
 ---
 <Base title="Contact Bhairava Pets, Vellore" description="Call, message or visit Bhairava Pets in Vellore, Tamil Nadu.">
   <div class="wrap page-head"><h1>Contact</h1><p class="lead">Please message before you visit, so someone is free to meet you.</p></div>
   <section class="wrap split" style="padding-top:2.5rem;padding-bottom:5rem">
     <dl class="info">
-      <div><dt>Phone</dt><dd>{site.phone ? <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a> : soon}</dd></div>
+      <div><dt>Call Balaji</dt><dd>{site.phones.length ? site.phones.map((p) => <><a href={tel(p)}>{p}</a><br /></>) : soon}</dd></div>
       <div><dt>Address</dt><dd>{site.address || `${site.city}, ${site.state}`}{site.mapUrl && <><br /><a href={site.mapUrl}>Open in Google Maps</a></>}</dd></div>
       <div><dt>Hours</dt><dd>{site.hours || soon}</dd></div>
     </dl>

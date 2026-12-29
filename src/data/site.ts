@@ -10,17 +10,19 @@ export const site = {
 
   // Digits only, with country code, e.g. '919876543210'
   whatsapp: '918667759624',
-  // As it should be shown, e.g. '+91 98765 43210'
-  phone: '+91 86677 59624',
-  address: '',
-  mapUrl: '',
-  hours: '',
+  // As they should be shown. The first one is used by the Call button.
+  phones: ['+91 90871 38050', '+91 86677 59624'],
+  address: 'Sankaranpalayam, Vellore, Tamil Nadu 632001',
+  mapUrl: 'https://www.google.com/maps?cid=13525816778887200807',
+  hours: 'Every day, 8 am to 9 pm',
   instagram: '',
   // State Animal Welfare Board registration number
   registration: '',
   // The owner's own story, one string per paragraph
-  about: [] as string[],
+  about: ['Bhairava Pets is run by Balaji in Vellore. Call or message him about a puppy, training, grooming or boarding.'] as string[],
 };
+
+export const tel = (phone: string) => `tel:${phone.replace(/\s/g, '')}`;
 
 /** WhatsApp link with a ready-typed message. Falls back to the contact page. */
 export const whatsapp = (message: string) =>

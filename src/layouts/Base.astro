@@ -4,7 +4,7 @@ import '@fontsource/baloo-thambi-2/800.css';
 import '@fontsource/hind-madurai/400.css';
 import '@fontsource/hind-madurai/600.css';
 import '../styles/global.css';
-import { site, whatsapp } from '../data/site';
+import { site, tel, whatsapp } from '../data/site';
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
 const path = Astro.url.pathname;
@@ -12,8 +12,9 @@ const nav = [['/puppies/', 'Puppies'], ['/training/', 'Training'], ['/care/', 'C
 const url = new URL(path, Astro.site).href;
 const schema = {
   '@context': 'https://schema.org', '@type': 'PetStore', name: site.name, url: Astro.site?.href,
-  areaServed: site.city, ...(site.phone && { telephone: site.phone }),
-  address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: site.state, addressCountry: 'IN', ...(site.address && { streetAddress: site.address }) },
+  areaServed: site.city, ...(site.phones.length && { telephone: site.phones }),
+  address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: site.state, addressCountry: 'IN', ...(site.address && { streetAddress: 'Sankaranpalayam', postalCode: '632001' }) },
+  ...(site.mapUrl && { hasMap: site.mapUrl }), ...(site.hours && { openingHours: 'Mo-Su 08:00-21:00' }),
 };
 ---
 <!doctype html>
@@ -41,13 +42,13 @@ const schema = {
   <main id="main"><slot /></main>
   <footer>
     <div class="wrap foot">
-      <div><p class="foot-name">Bhairava Pets</p><p>Puppies, training, grooming and boarding in {site.city}, {site.state}.</p>{site.phone && <p><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></p>}
+      <div><p class="foot-name">Bhairava Pets</p><p>Puppies, training, grooming and boarding in {site.city}, {site.state}.</p>{site.address && <p>{site.mapUrl ? <a href={site.mapUrl}>{site.address}</a> : site.address}</p>}{site.phones.map((p) => <p><a href={tel(p)}>{p}</a></p>)}
         {site.registration && <p>Animal Welfare Board registration: {site.registration}</p>}</div>
       <nav aria-label="Footer">{nav.map(([href, label]) => <a href={href}>{label}</a>)}{site.instagram && <a href={site.instagram}>Instagram</a>}</nav>
     </div>
   </footer>
   <div class="bar">
-    {site.phone && <a href={`tel:${site.phone.replace(/\s/g, '')}`}>Call</a>}
+    {site.phones[0] && <a href={tel(site.phones[0])}>Call</a>}
     <a class="wa" href={whatsapp('Hello Bhairava Pets, I have a question.')}>{site.whatsapp ? 'WhatsApp us' : 'Contact us'}</a>
   </div>
 </body>
